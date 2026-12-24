@@ -8,8 +8,9 @@ ffmpeg-python>=0.2.0
 
 # --- Transcription ---
 # Native transcription moved to Groq API to save cloud RAM!
-# Local fallback used only when every Groq Whisper model is rate-limited
-faster-whisper>=1.0.0
+# Local fallback (optional — install manually with `pip install faster-whisper`
+# for local runs; commented out here because PyAV/ctranslate2 fails on Streamlit Cloud)
+# faster-whisper>=1.0.0
 
 # --- LLM orchestration & summarization ---
 langchain>=0.2.0

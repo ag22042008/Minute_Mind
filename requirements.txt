@@ -8,14 +8,14 @@ ffmpeg-python>=0.2.0
 
 # --- Transcription ---
 # Native transcription moved to Groq API to save cloud RAM!
+# Local fallback used only when every Groq Whisper model is rate-limited
+faster-whisper>=1.0.0
 
 # --- LLM orchestration & summarization ---
 langchain>=0.2.0
 langchain-core>=0.2.0
 langchain-community>=0.2.0
 langchain-text-splitters>=0.2.0
-langchain-mistralai>=0.1.6
-mistralai>=0.4.0
 
 # --- RAG: vector store & embeddings ---
 langchain-chroma
@@ -28,7 +28,8 @@ numpy>=1.26.0
 tqdm>=4.66.0
 
 # --- Live Deployment Compatibility & Groq/Gemini LLMs ---
-audioop-lts>=0.2.1
+# audioop was removed from Python 3.13; pydub needs this backport only there
+audioop-lts>=0.2.1; python_version >= "3.13"
 groq
 langchain-groq
 langchain-google-genai

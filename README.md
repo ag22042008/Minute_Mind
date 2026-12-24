@@ -3,11 +3,11 @@
 ![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)
 ![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B.svg)
 ![LangChain](https://img.shields.io/badge/LangChain-Framework-green.svg)
-![AI Models](https://img.shields.io/badge/LLMs-Groq%20%7C%20Mistral-blueviolet.svg)
+![AI Models](https://img.shields.io/badge/LLMs-Groq%20%7C%20Gemini-blueviolet.svg)
 
 **MinuteMind** turns any meeting recording—whether it's a direct audio file upload or a YouTube URL—into instant summaries, actionable items, key decisions, open questions, and an interactive chatbot that remembers everything discussed.
 
-Designed for unparalleled speed and context awareness, it leverages modern LLMs (Groq / Mistral) and map-reduce architecture to process massive meetings flawlessly without hitting token limits.
+Designed for unparalleled speed and context awareness, it leverages modern LLMs (Groq / Gemini) and map-reduce architecture to process massive meetings flawlessly without hitting token limits.
 
 ---
 
@@ -118,7 +118,7 @@ sequenceDiagram
    Create a `.env` file in the root directory and add your API keys:
    ```env
    GROQ_API_KEY="your-groq-key"
-   MISTRAL_API_KEY="your-mistral-key"
+   GOOGLE_API_KEY="your-google-key"
    ```
 
 4. **Run the Application:**
@@ -131,7 +131,7 @@ sequenceDiagram
 ## 🛠️ Tech Stack
 - **Frontend:** Streamlit 
 - **LLM Orchestration:** LangChain
-- **Models Used:** Groq (`llama-3.1-8b-instant`), Mistral (`mistral-large-latest`), Whisper (audio handling)
+- **Models Used:** Groq (`openai/gpt-oss-120b`, `whisper-large-v3-turbo`, `whisper-large-v3`), Gemini (`gemini-3.1-flash-lite`, `gemini-embedding-001`)
 - **Vector DB / RAG:** FAISS / Qdrant (via Langchain Core)
 - **Audio Handling:** `pydub`, `yt-dlp`
 

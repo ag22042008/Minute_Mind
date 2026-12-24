@@ -11,6 +11,7 @@ venv.bak/
 downloads/
 downloades/
 vector_db/
+transcript_cache/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

@@ -10,10 +10,7 @@ load_dotenv()
 import os
 import time
 
-def getllm_mistral():
-    return ChatMistralAI(model="mistral-large-latest", temperature=0.2).with_retry(
-        stop_after_attempt=3, wait_exponential_jitter=True
-    )
+
 
 def getllm_groq():
     return ChatGroq(model="openai/gpt-oss-120b", temperature=0.2).with_retry(

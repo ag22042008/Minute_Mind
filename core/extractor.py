@@ -5,6 +5,7 @@
 
 import hashlib
 import json
+import os  # ADDED: for optional EXTRACT_CHUNK_SIZE tuning
 
 from langchain_groq import ChatGroq
 from langchain_google_genai import ChatGoogleGenerativeAI
@@ -35,23 +36,36 @@ def getllm2():
     # No retry on a TPD-exhausted provider — with_fallbacks() below handles
     # failover to Gemini instead, which is faster than retrying Groq
     # itself against a quota that won't reset for hours.
+    # CHANGED: max_retries=0 and timeout=60 so the Groq SDK fails fast to
+    # Gemini instead of sleeping for minutes on a 429 retry-after header.
     return ChatGroq(
         model="openai/gpt-oss-120b",
         temperature=0.2,
+        max_retries=0,
+        timeout=60,
         rate_limiter=groq_rate_limiter,
     )
 
 
 def getllm3():
+    # CHANGED: max_retries=0 and timeout=60 prevent nested SDK retries + hanging
+    # on cloud deploys; .with_retry(stop_after_attempt=2) handles brief hiccups.
     return ChatGoogleGenerativeAI(
         model="gemini-3.1-flash-lite",
         temperature=0.2,
+        max_retries=0,
+        timeout=60,
         rate_limiter=gemini_rate_limiter,
-    ).with_retry(stop_after_attempt=3, wait_exponential_jitter=True)
+    ).with_retry(stop_after_attempt=2, wait_exponential_jitter=True)
 
 
 def splitter_text():
-    return RecursiveCharacterTextSplitter(chunk_size=50000, chunk_overlap=1000)
+    # CHANGED: 50000 chars (~15k tokens) exceeded Groq's free-tier TPM cap and
+    # caused long 429 waits; 20000 chars fits safely and responds much faster.
+    return RecursiveCharacterTextSplitter(
+        chunk_size=int(os.getenv("EXTRACT_CHUNK_SIZE", "20000")),
+        chunk_overlap=1000,
+    )
 
 
 # --- Combined extraction chain -------------------------------------------
@@ -151,7 +165,7 @@ def _extract_all(transcript: str) -> dict:
         raw_results.extend(
             chain.batch(
                 [{"text": chunk} for chunk in group_chunks],
-                config={"max_concurrency": 4},
+                config={"max_concurrency": 2},  # CHANGED: 4 -> 2 to avoid TPM bursts
             )
         )
 

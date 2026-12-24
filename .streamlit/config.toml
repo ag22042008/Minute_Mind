@@ -1,0 +1,41 @@
+# Warm paper-and-ink light theme for MinuteMind
+# Clean, realistic workspace look — no dark/black backgrounds or purple/blue neon accents.
+
+[theme]
+base = "light"
+primaryColor = "#B45309"
+backgroundColor = "#FAF8F5"
+secondaryBackgroundColor = "#F2EEE7"
+codeBackgroundColor = "#EFEAE1"
+textColor = "#1C1917"
+linkColor = "#9A3412"
+borderColor = "#E5DFD5"
+codeTextColor = "#44403C"
+
+font = "'Instrument Sans':https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap"
+headingFont = "'Fraunces':https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+baseFontSize = 15
+baseFontWeight = 400
+codeFontSize = "13px"
+headingFontSizes = ["32px", "22px", "17px", "15px", "14px", "12px"]
+headingFontWeights = [600, 600, 600, 600, 600, 600]
+
+baseRadius = "medium"
+buttonRadius = "medium"
+showWidgetBorder = true
+showSidebarBorder = true
+linkUnderline = false
+paddingTop = "1.5rem"
+paddingBottom = "3rem"
+
+[theme.sidebar]
+backgroundColor = "#F4F0E8"
+secondaryBackgroundColor = "#EAE4D9"
+codeBackgroundColor = "#EAE4D9"
+textColor = "#1C1917"
+borderColor = "#E2DBD0"
+primaryColor = "#B45309"
+linkColor = "#9A3412"
+paddingTop = "1rem"
+paddingBottom = "1.5rem"

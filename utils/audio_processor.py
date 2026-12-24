@@ -250,6 +250,10 @@ def process_input(source: str) -> list:
     print("Chunking audio...")
     # 8-minute chunks: 8 min @ 16kHz mono WAV ≈ 15MB, safely under Groq's 25MB limit.
     # 12-min chunks could exceed 25MB for high-quality recordings.
-    chunks = chunk_audio(wav_path, chunk_minutes=8)
+    # UPDATED: chunks are actually 64 kbps mono MP3 (~0.48 MB/min), so 30 min ≈ 14.4 MB,
+    # still well under 25 MB. Fewer, larger chunks = far fewer Groq requests
+    # (a 2-hour recording now needs 4 requests instead of 15), which protects the
+    # free-tier requests-per-day (RPD) limit. Override with CHUNK_MINUTES in .env.
+    chunks = chunk_audio(wav_path, chunk_minutes=int(os.getenv("CHUNK_MINUTES", "30")))
     print(f"Audio ready — {len(chunks)} chunk(s) created.")
     return chunks

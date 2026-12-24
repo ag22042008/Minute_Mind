@@ -17,7 +17,9 @@ def getllm_mistral():
     )
 
 def getllm_groq():
-    return ChatGroq(model="openai/gpt-oss-120b", temperature=0.2)
+    return ChatGroq(model="openai/gpt-oss-120b", temperature=0.2).with_retry(
+        stop_after_attempt=3, wait_exponential_jitter=True
+    )
 
 def getllm_gemini():
     return ChatGoogleGenerativeAI(model="gemini-3.1-flash-lite", temperature=0.2).with_retry(

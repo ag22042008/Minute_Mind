@@ -7,23 +7,15 @@ import hashlib
 import json
 
 from langchain_groq import ChatGroq
-from langchain_mistralai import ChatMistralAI
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.rate_limiters import InMemoryRateLimiter
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-# Mistral's free "Experiment" tier is capped at ~1 request/second but 500k
-# tokens/minute. Module-level singleton so every getllm() call shares the
-# same bucket instead of resetting it.
-mistral_rate_limiter = InMemoryRateLimiter(
-    requests_per_second=0.8,
-    check_every_n_seconds=0.1,
-    max_bucket_size=1,
-)
-
-# Groq's free tier TPM (tokens/minute) cap is much tighter than Mistral's.
+# Module-level singletons so every getllm() call shares the same bucket
+# instead of resetting it.
+# Groq's free tier TPM (tokens/minute) cap is tight, so pace requests.
 groq_rate_limiter = InMemoryRateLimiter(
     requests_per_second=0.4,
     check_every_n_seconds=0.1,
@@ -39,17 +31,9 @@ gemini_rate_limiter = InMemoryRateLimiter(
 )
 
 
-def getllm():
-    return ChatMistralAI(
-        model="mistral-medium-latest",
-        temperature=0.2,
-        rate_limiter=mistral_rate_limiter,
-    ).with_retry(stop_after_attempt=3, wait_exponential_jitter=True)
-
-
 def getllm2():
     # No retry on a TPD-exhausted provider — with_fallbacks() below handles
-    # failover to Mistral/Gemini instead, which is faster than retrying Groq
+    # failover to Gemini instead, which is faster than retrying Groq
     # itself against a quota that won't reset for hours.
     return ChatGroq(
         model="openai/gpt-oss-120b",
@@ -103,23 +87,21 @@ def _prompt():
 
 # Build each provider's chain once at module scope (mirrors the rate-limiter
 # singleton pattern above).
-_chain_mistral = _prompt() | getllm() | StrOutputParser()
 _chain_groq = _prompt() | getllm2() | StrOutputParser()
 _chain_gemini = _prompt() | getllm3() | StrOutputParser()
 
-# Each provider falls through to the other two on failure (rate limit, 429,
+# Each provider falls through to the other one on failure (rate limit, 429,
 # outage, etc.) instead of blowing up the whole batch. Groq's free tier has a
 # low tokens-per-day cap on top of its per-minute one, so once it's tapped
 # out for the day, calls routed to it need somewhere else to go automatically
 # — with_fallbacks() handles that per-call, no manual retry logic needed.
-_resilient_mistral = _chain_mistral.with_fallbacks([_chain_gemini, _chain_groq])
-_resilient_groq = _chain_groq.with_fallbacks([_chain_mistral, _chain_gemini])
-_resilient_gemini = _chain_gemini.with_fallbacks([_chain_mistral, _chain_groq])
+_resilient_groq = _chain_groq.with_fallbacks([_chain_gemini])
+_resilient_gemini = _chain_gemini.with_fallbacks([_chain_groq])
 
-# Round-robin chunks across three resilient chains so no single provider's
+# Round-robin chunks across the resilient chains so no single provider's
 # TPM/TPD/RPM cap takes the full token load of a transcript, and any one
 # provider being exhausted doesn't stall the whole run.
-_PROVIDER_CHAINS = [_resilient_mistral, _resilient_groq, _resilient_gemini]
+_PROVIDER_CHAINS = [_resilient_groq, _resilient_gemini]
 
 
 def _parse_chunk_result(raw: str) -> dict:
@@ -155,7 +137,7 @@ def _extract_all(transcript: str) -> dict:
 
     chunks = splitter_text().split_text(transcript)
 
-    # Split chunks into up to 3 groups, one per provider, and batch each
+    # Split chunks into groups, one per provider, and batch each
     # group against its own resilient chain. If a provider in the rotation
     # is out of quota (TPM or TPD), with_fallbacks() routes that call to a
     # live provider instead of failing the whole batch.

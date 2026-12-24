@@ -42,110 +42,197 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# Subtle editorial polish that blends warm apricot-cream into pure white
+# Colourful warm sunrise-editorial palette (terracotta, golden amber, forest sage)
+# blended with warm cream and white — no blue, purple, or black.
 st.html(
     """
 <style>
 .stApp {
-    background: linear-gradient(180deg, #FCF3EB 0%, #FFFBF7 160px, #FFFFFF 360px, #FFFFFF 100%);
-}
-.mm-topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-bottom: 0.75rem;
-    border-bottom: 1.5px solid #D9C5B6;
-    margin-bottom: 1.75rem;
+    background: linear-gradient(135deg, #FCE9D8 0%, #FDF4EB 45%, #F4F7F0 100%);
 }
 .mm-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     font-weight: 800;
-    font-size: 1.05rem;
+    font-size: 1.1rem;
     letter-spacing: -0.02em;
-    color: #2C221E;
+    color: #2B1E18;
+}
+.mm-brand-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #C85527, #E09132);
+    display: inline-block;
+}
+.mm-hero-banner {
+    background: linear-gradient(135deg, #FFF7EF 0%, #FDEBD9 55%, #EFF6F0 100%);
+    border: 1px solid #EBCFB8;
+    border-radius: 14px;
+    padding: 1.8rem 2rem 1.5rem 2rem;
+    margin-bottom: 1.25rem;
+}
+.mm-hero-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #B8471B;
+    background: #FCE0CC;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.85rem;
 }
 .mm-hero {
-    font-size: clamp(2.1rem, 4vw, 3.1rem);
+    font-size: clamp(2rem, 3.8vw, 3rem);
     font-weight: 800;
     line-height: 1.08;
     letter-spacing: -0.03em;
-    color: #2C221E;
-    margin: 0.25rem 0 1rem 0;
+    color: #2B1E18;
+    margin: 0 0 0.85rem 0;
 }
 .mm-subtitle {
-    font-size: 1.02rem;
+    font-size: 1rem;
     line-height: 1.6;
-    color: #6E5D55;
+    color: #5E4B41;
     max-width: 540px;
-    margin-bottom: 1.6rem;
+    margin: 0;
 }
 .mm-section-head {
     font-size: 0.95rem;
     font-weight: 700;
-    color: #2C221E;
+    color: #2B1E18;
     padding-bottom: 0.5rem;
-    border-bottom: 1.5px solid #C2592B;
+    border-bottom: 2px solid #C85527;
     margin-bottom: 0.75rem;
+}
+.mm-section-head.sage { border-bottom-color: #2D6A4F; color: #1E4D38; }
+.mm-section-head.amber { border-bottom-color: #C47A12; color: #7C4A07; }
+.mm-section-head.coral { border-bottom-color: #D96B38; color: #8A3914; }
+.mm-panel {
+    background: #FFFFFF;
+    border: 1px solid #EBD7C5;
+    border-radius: 12px;
+    padding: 1.25rem 1.4rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 10px rgba(154, 79, 36, 0.05);
+}
+.mm-panel.sage {
+    background: linear-gradient(180deg, #F1F8F4 0%, #FFFFFF 42%);
+    border-color: #CBE3D5;
+}
+.mm-panel.amber {
+    background: linear-gradient(180deg, #FEF7E8 0%, #FFFFFF 42%);
+    border-color: #EED9AF;
+}
+.mm-panel.coral {
+    background: linear-gradient(180deg, #FDF2EB 0%, #FFFFFF 38%);
+    border-color: #EFCFB9;
+}
+.mm-step-card {
+    background: #FFFFFF;
+    border: 1px solid #EBD7C5;
+    border-radius: 12px;
+    padding: 1.2rem 1.3rem;
+    box-shadow: 0 2px 10px rgba(154, 79, 36, 0.05);
 }
 .mm-step-row {
     display: flex;
-    gap: 0.85rem;
-    padding: 0.75rem 0;
-    border-bottom: 1px solid #EFE4DA;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid #F3E6DA;
     font-size: 0.9rem;
     line-height: 1.45;
-    color: #3D302A;
+    color: #3D2E27;
 }
 .mm-step-row:last-child { border-bottom: none; }
 .mm-step-num {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: #C2592B;
-    min-width: 1rem;
-    padding-top: 0.05rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    min-width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
+.mm-step-num.s1 { background: #C85527; }
+.mm-step-num.s2 { background: #D48817; }
+.mm-step-num.s3 { background: #2D6A4F; }
+.mm-step-num.s4 { background: #7A8B3C; }
 .mm-item-row {
-    padding: 0.65rem 0;
+    padding: 0.6rem 0;
     border-bottom: 1px solid #F1E7DE;
     font-size: 0.92rem;
     line-height: 1.55;
-    color: #3D302A;
+    color: #3D2E27;
 }
 .mm-item-row:last-child { border-bottom: none; }
 .mm-table {
     width: 100%;
     border-collapse: collapse;
     font-size: 0.92rem;
-    margin-bottom: 1.25rem;
 }
 .mm-table th {
     text-align: left;
-    font-size: 0.76rem;
-    font-weight: 600;
-    color: #857065;
-    padding: 0.45rem 0.6rem 0.45rem 0;
-    border-bottom: 1.5px solid #D9C5B6;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #8A4A28;
+    background: #FDF2EB;
+    padding: 0.55rem 0.65rem;
+    border-bottom: 1.5px solid #E6C4AE;
 }
 .mm-table td {
-    padding: 0.75rem 0.6rem 0.75rem 0;
-    border-bottom: 1px solid #F1E7DE;
+    padding: 0.75rem 0.65rem;
+    border-bottom: 1px solid #F3E8DF;
     vertical-align: top;
-    color: #3D302A;
+    color: #3D2E27;
 }
-.mm-owner { font-weight: 600; color: #2C221E; white-space: nowrap; }
-.mm-no-owner { font-weight: 600; color: #C2592B; white-space: nowrap; }
-.mm-due { color: #78655B; white-space: nowrap; }
+.mm-owner {
+    font-weight: 600;
+    color: #1E4D38;
+    background: #EAF5EE;
+    padding: 0.18rem 0.55rem;
+    border-radius: 6px;
+    display: inline-block;
+    white-space: nowrap;
+    font-size: 0.84rem;
+}
+.mm-no-owner {
+    font-weight: 600;
+    color: #A83E14;
+    background: #FCE6D8;
+    padding: 0.18rem 0.55rem;
+    border-radius: 6px;
+    display: inline-block;
+    white-space: nowrap;
+    font-size: 0.84rem;
+}
+.mm-due { color: #785F51; white-space: nowrap; font-size: 0.88rem; }
 .mm-meta {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.8rem;
-    color: #857065;
-    text-align: right;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #7C4A07;
+    background: #FEF3D9;
+    border: 1px solid #EDD39B;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    display: inline-block;
 }
 .mm-accent-bar {
-    height: 8px;
-    border-radius: 4px;
-    background: linear-gradient(90deg, #C2592B 0%, #EAB99F 45%, #FAF4EE 80%, #FFFFFF 100%);
-    margin: 0.5rem 0 1.5rem 0;
+    height: 7px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #C85527 0%, #E09132 35%, #529471 70%, #D9E8DE 100%);
+    margin: 0.55rem 0 1.4rem 0;
 }
 </style>
 """
@@ -268,14 +355,16 @@ def escape_html(text: str) -> str:
 
 def render_action_items_table(raw: str):
     """Render Action items as a crisp Owner | Task | Due editorial table."""
-    st.markdown('<div class="mm-section-head">Action items</div>', unsafe_allow_html=True)
     rows = parse_action_items(raw)
     if not rows:
         cleaned = sanitize_content(raw)
-        if cleaned and not cleaned.lower().startswith("no action items"):
-            st.markdown(cleaned)
-        else:
-            st.caption("No action items found.")
+        content = escape_html(cleaned) if cleaned and not cleaned.lower().startswith("no action items") else "No action items found."
+        st.html(
+            f'<div class="mm-panel coral">'
+            f'<div class="mm-section-head coral">Action items</div>'
+            f'<div style="color:#5E4B41;font-size:0.92rem;">{content}</div>'
+            f'</div>'
+        )
         return
 
     body_html = []
@@ -287,7 +376,7 @@ def render_action_items_table(raw: str):
         due = "Not set" if r["due"].lower() in ("not specified", "none", "") else r["due"]
         body_html.append(
             f"<tr>"
-            f'<td class="{owner_cls}">{escape_html(owner_label)}</td>'
+            f'<td><span class="{owner_cls}">{escape_html(owner_label)}</span></td>'
             f"<td>{escape_html(r['task'])}</td>"
             f'<td class="mm-due">{escape_html(due)}</td>'
             f"</tr>"
@@ -295,28 +384,35 @@ def render_action_items_table(raw: str):
 
     st.html(
         f"""
-        <table class="mm-table">
-          <thead>
-            <tr>
-              <th style="width:20%;">Owner</th>
-              <th>Task</th>
-              <th style="width:18%;">Due</th>
-            </tr>
-          </thead>
-          <tbody>{"".join(body_html)}</tbody>
-        </table>
+        <div class="mm-panel coral">
+          <div class="mm-section-head coral">Action items</div>
+          <table class="mm-table">
+            <thead>
+              <tr>
+                <th style="width:22%;">Owner</th>
+                <th>Task</th>
+                <th style="width:18%;">Due</th>
+              </tr>
+            </thead>
+            <tbody>{"".join(body_html)}</tbody>
+          </table>
+        </div>
         """
     )
 
 
-def render_editorial_list(title: str, raw: str, empty_prefix: str, empty_label: str):
-    st.markdown(f'<div class="mm-section-head">{title}</div>', unsafe_allow_html=True)
+def render_editorial_list(title: str, raw: str, empty_prefix: str, empty_label: str, accent: str = "sage"):
     items = parse_numbered_list(raw, empty_prefix)
     if not items:
-        st.caption(empty_label)
-        return
-    html_rows = "".join(f'<div class="mm-item-row">{escape_html(item)}</div>' for item in items)
-    st.html(html_rows)
+        inner = f'<div style="color:#785F51;font-size:0.9rem;">{escape_html(empty_label)}</div>'
+    else:
+        inner = "".join(f'<div class="mm-item-row">{escape_html(item)}</div>' for item in items)
+    st.html(
+        f'<div class="mm-panel {accent}">'
+        f'<div class="mm-section-head {accent}">{escape_html(title)}</div>'
+        f'{inner}'
+        f'</div>'
+    )
 
 
 # ==========================================================================
@@ -452,7 +548,7 @@ def run_pipeline(source: str) -> bool:
 # ==========================================================================
 nav_left, nav_right = st.columns([5, 1.4], vertical_alignment="center")
 with nav_left:
-    st.markdown('<div class="mm-brand">MinuteMind</div>', unsafe_allow_html=True)
+    st.markdown('<div class="mm-brand"><span class="mm-brand-dot"></span>MinuteMind</div>', unsafe_allow_html=True)
 with nav_right:
     if st.session_state.processed:
         st.button(
@@ -468,7 +564,7 @@ with nav_right:
             width="stretch",
             on_click=load_sample,
         )
-st.html('<div style="border-bottom:1.5px solid #D9C5B6; margin: -0.4rem 0 1.6rem 0;"></div>')
+st.html('<div style="border-bottom:1.5px solid #E2C6AE; margin: -0.4rem 0 1.4rem 0;"></div>')
 
 # ==========================================================================
 # View 1 — Landing / Upload
@@ -479,11 +575,14 @@ if not st.session_state.processed:
     with left_col:
         st.html(
             """
-            <h1 class="mm-hero">Who agreed to do what,<br>and when they said it.</h1>
-            <p class="mm-subtitle">
-              Drop in a meeting recording. You get decisions, action items with owners,
-              open questions, and a transcript you can question.
-            </p>
+            <div class="mm-hero-banner">
+              <span class="mm-hero-tag">Meeting Intelligence</span>
+              <h1 class="mm-hero">Who agreed to do what,<br>and when they said it.</h1>
+              <p class="mm-subtitle">
+                Drop in a meeting recording. You get decisions, action items with owners,
+                open questions, and a transcript you can question.
+              </p>
+            </div>
             """
         )
 
@@ -539,22 +638,24 @@ if not st.session_state.processed:
     with right_col:
         st.html(
             """
-            <div class="mm-section-head">What happens to your file</div>
-            <div class="mm-step-row">
-              <span class="mm-step-num">1</span>
-              <span>Audio is extracted</span>
-            </div>
-            <div class="mm-step-row">
-              <span class="mm-step-num">2</span>
-              <span>Speech is transcribed in chunks; progress is cached</span>
-            </div>
-            <div class="mm-step-row">
-              <span class="mm-step-num">3</span>
-              <span>Decisions, actions and open questions are pulled out</span>
-            </div>
-            <div class="mm-step-row">
-              <span class="mm-step-num">4</span>
-              <span>The transcript is indexed for questions</span>
+            <div class="mm-step-card">
+              <div class="mm-section-head">What happens to your file</div>
+              <div class="mm-step-row">
+                <span class="mm-step-num s1">1</span>
+                <span>Audio is extracted</span>
+              </div>
+              <div class="mm-step-row">
+                <span class="mm-step-num s2">2</span>
+                <span>Speech is transcribed in chunks; progress is cached</span>
+              </div>
+              <div class="mm-step-row">
+                <span class="mm-step-num s3">3</span>
+                <span>Decisions, actions and open questions are pulled out</span>
+              </div>
+              <div class="mm-step-row">
+                <span class="mm-step-num s4">4</span>
+                <span>The transcript is indexed for questions</span>
+              </div>
             </div>
             """
         )
@@ -570,7 +671,7 @@ else:
         word_count = len(sanitize_content(st.session_state.transcript).split())
         read_min = max(1, round(word_count / 180))
         st.markdown(
-            f'<div class="mm-meta">{word_count:,} words · ~{read_min} min read</div>',
+            f'<div style="text-align:right;"><span class="mm-meta">{word_count:,} words · ~{read_min} min read</span></div>',
             unsafe_allow_html=True,
         )
 
@@ -582,13 +683,14 @@ else:
     with brief_col:
         render_action_items_table(st.session_state.action_items)
 
-        dec_col, open_col = st.columns(2, gap="large")
+        dec_col, open_col = st.columns(2, gap="medium")
         with dec_col:
             render_editorial_list(
                 "Decisions",
                 st.session_state.key_decisions,
                 "no key decisions",
                 "No key decisions found.",
+                accent="sage",
             )
         with open_col:
             render_editorial_list(
@@ -596,11 +698,12 @@ else:
                 st.session_state.open_questions,
                 "no open questions",
                 "No open questions found.",
+                accent="amber",
             )
 
-        st.space("medium")
-        st.markdown('<div class="mm-section-head">Summary</div>', unsafe_allow_html=True)
-        st.markdown(sanitize_content(st.session_state.summary))
+        with st.container(border=True):
+            st.markdown('<div class="mm-section-head coral">Summary</div>', unsafe_allow_html=True)
+            st.markdown(sanitize_content(st.session_state.summary))
 
         st.space("small")
         with st.expander("Full transcript", icon=":material/article:"):

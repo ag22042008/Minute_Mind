@@ -1,17 +1,17 @@
-# Warm Terracotta & White editorial theme for MinuteMind
-# Pure white blended gently with soft apricot-cream surfaces, terracotta accent,
-# and warm espresso ink — no blue, purple, or black.
+# Warm Sunrise Editorial theme for MinuteMind
+# Colourful warm peach-linen canvas with terracotta, forest sage, and golden ochre
+# accents — no blue, purple, or black.
 
 [theme]
 base = "light"
-primaryColor = "#C2592B"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#FAF4EE"
-codeBackgroundColor = "#F7EFE7"
-textColor = "#2C221E"
-linkColor = "#B34B1E"
-borderColor = "#E9DDD3"
-codeTextColor = "#9A3F18"
+primaryColor = "#C85527"
+backgroundColor = "#FBF1E8"
+secondaryBackgroundColor = "#F5E5D5"
+codeBackgroundColor = "#F4E7DA"
+textColor = "#2B1E18"
+linkColor = "#B8471B"
+borderColor = "#E6CEB9"
+codeTextColor = "#9C3B14"
 
 font = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
 headingFont = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&display=swap"
@@ -22,8 +22,8 @@ codeFontSize = "13px"
 headingFontSizes = ["40px", "26px", "18px", "15px", "14px", "12px"]
 headingFontWeights = [800, 700, 700, 600, 600, 600]
 
-baseRadius = "small"
-buttonRadius = "small"
+baseRadius = "medium"
+buttonRadius = "medium"
 showWidgetBorder = true
 showSidebarBorder = false
 linkUnderline = false

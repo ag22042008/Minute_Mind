@@ -175,8 +175,8 @@ def build_rag_chain(transcript:str):
 # load_rag_chain() — runs on subsequent questions/sessions about a transcript you've already processed. Instead of re-chunking and re-embedding the same transcript again (wasteful, costs API calls, slow), it calls load_vector_store() to pull the previously-built index back from disk (e.g. a persisted FAISS/Chroma store).
 
 def load_rag_chain(transcript:str):
-   vector_store=load_vector_store()
-   retriver=get_retriever()
+   vector_store=load_vector_store(transcript)  # FIXED: open this transcript's collection
+   retriver=get_retriever(vector_store,6)  # FIXED: get_retriever needs the vector store
    llm=get_llm()
    prompt = ChatPromptTemplate.from_messages([
         (
@@ -196,7 +196,7 @@ Context from meeting transcript:
     ])
    rag_chain=(
        {
-           "context": retriver|RunnableLambda(format_docs()),
+           "context": retriver|RunnableLambda(format_docs),  # FIXED: pass the function, don't call it
            "question":RunnablePassthrough()
    
        }|prompt|llm|StrOutputParser()

@@ -80,4 +80,4 @@ def generate_title(transcript:str)->str:
     ])
     text=transcript[:2000]
     title_chain=title_prompt|llm|StrOutputParser()
-    return title_chain.invoke({"text":text})
+    return title_chain.invoke({"text":transcript[:2000]})

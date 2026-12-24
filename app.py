@@ -456,6 +456,14 @@ def run_pipeline(source: str) -> bool:
                 "**Fix:** Download the video/audio locally first (use [yt-dlp](https://github.com/yt-dlp/yt-dlp) "
                 "or any YouTube downloader), then switch to **Upload file** in the sidebar and upload the file directly."
             )
+        # ADDED: friendly message for free-tier quota (429) errors from Groq / Gemini
+        elif any(kw in err for kw in ["429", "rate_limit_exceeded", "RESOURCE_EXHAUSTED", "rate-limited"]):
+            st.error(
+                "⏳ A free-tier API quota was reached (Groq Whisper or Gemini embeddings).\n\n"
+                "Finished transcript chunks and embeddings are cached, so pressing **Analyze** "
+                "again after the wait resumes where it stopped instead of starting over.\n\n"
+                f"Details: {e}"
+            )
         else:
             st.error(f"Something went wrong while processing this source: {e}")
         return False
@@ -498,11 +506,20 @@ or any YouTube downloader, then upload it below.
         # clear old results immediately so they don't linger on screen
         if st.session_state.get("last_source_id") != source_id:
             reset_state()
-        tmp_dir = tempfile.mkdtemp()
-        tmp_path = os.path.join(tmp_dir, uploaded.name)
-        with open(tmp_path, "wb") as f:
-            f.write(uploaded.getbuffer())
-        source_value = tmp_path
+        # UPDATED: Streamlit reruns this script on every click (e.g. each chat question).
+        # Previously the whole upload was re-written to a new temp folder every rerun,
+        # which is very slow for large recordings. Now it is written once per file.
+        cached_path = st.session_state.get("upload_path")
+        if st.session_state.get("upload_id") == source_id and cached_path and os.path.exists(cached_path):
+            source_value = cached_path
+        else:
+            tmp_dir = tempfile.mkdtemp()
+            tmp_path = os.path.join(tmp_dir, uploaded.name)
+            with open(tmp_path, "wb") as f:
+                f.write(uploaded.getbuffer())
+            st.session_state.upload_id = source_id
+            st.session_state.upload_path = tmp_path
+            source_value = tmp_path
 
     run_clicked = st.button("▸ Analyze", use_container_width=True, disabled=not source_value)
     st.button("Reset console", use_container_width=True, type="secondary", on_click=reset_state)
